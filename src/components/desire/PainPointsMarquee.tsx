@@ -1,4 +1,5 @@
 import { FadeUp } from "./FadeUp";
+import { ChristmasLights } from "./christmas/ChristmasLights";
 import { useIsMobile } from "@/hooks/use-mobile";
 
 const PAIN_POINTS_IMAGE =
@@ -10,7 +11,8 @@ export function PainPointsMarquee() {
   const isMobile = useIsMobile();
   return (
     <>
-      <div className="pain-curved-divider" aria-hidden="true">
+      <div className="pain-curved-divider" aria-hidden="true" style={{ overflow: "visible" }}>
+        <ChristmasLights curved sag={28} />
         <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
           <path
             d="M0,0 L0,40 Q720,120 1440,40 L1440,0 L1440,80 L0,80 Z"

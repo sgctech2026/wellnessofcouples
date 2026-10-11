@@ -1,4 +1,5 @@
 import { Play } from "lucide-react";
+import { FloatingFlakes } from "./christmas/FloatingFlakes";
 import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
 import { FadeUp } from "./FadeUp";
 import { getOptimizedImageUrl } from "@/utils/imageUrl";
@@ -262,6 +263,7 @@ export function UsersBand() {
     <section
       className="relative overflow-hidden bg-white px-8 pt-12 pb-12 md:pt-16 md:pb-16 text-ink"
     >
+      <FloatingFlakes />
       <div className="relative mx-auto max-w-[1200px]">
         {/* Couple story + The Question */}
         <div className="desire-question-grid mb-16 grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">

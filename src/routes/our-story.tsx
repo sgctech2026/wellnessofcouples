@@ -2,6 +2,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ProductNav } from "@/components/desire/ProductNav";
 import { PdpMarquee } from "@/components/desire/PdpMarquee";
 import { Footer } from "@/components/desire/Footer";
+import { ChristmasLights } from "@/components/desire/christmas/ChristmasLights";
+import { PillSnowCap } from "@/components/desire/PillSnowCap";
+import { FloatingFlakes } from "@/components/desire/christmas/FloatingFlakes";
+import { SectionSnowfall } from "@/components/desire/christmas/SectionSnowfall";
 
 export const Route = createFileRoute("/our-story")({
   head: () => ({
@@ -40,6 +44,8 @@ function OurStoryPage() {
       <main>
         {/* SECTION 1, CINEMATIC HERO */}
         <section className="story-hero">
+          <SectionSnowfall />
+          <ChristmasLights />
           <div className="hero-content">
             <span className="hero-eyebrow">
               <span className="dot" aria-hidden />
@@ -53,7 +59,8 @@ function OurStoryPage() {
         </section>
 
         {/* SECTION 2, ORIGIN (text left, white jar right) */}
-        <section className="origin-section">
+        <section className="origin-section" style={{ position: "relative", isolation: "isolate" }}>
+          <FloatingFlakes seed={211} count={18} edges behind />
           <div className="origin-wrap">
             <div className="origin-text">
               <span className="origin-eyebrow">
@@ -155,7 +162,8 @@ function OurStoryPage() {
         </section>
 
         {/* SECTION 5, EXPERT (image left, text + CTA right) */}
-        <section className="expert-section">
+        <section className="expert-section" style={{ position: "relative", isolation: "isolate" }}>
+          <FloatingFlakes seed={223} count={16} edges behind />
           <div className="expert-wrap">
             <div className="expert-image">
               <img src={PHOTO_HANDS} alt="Hands holding both Desire jars" loading="lazy" decoding="async" />
@@ -192,20 +200,25 @@ function OurStoryPage() {
                 Thousands of couples trust it. Health professionals respect
                 the standards behind it.
               </p>
-              <Link
-                to="/products"
-                preload="intent"
-                className="expert-cta"
-              >
-                Join Our Community
-              </Link>
+              <span className="expert-cta-wrap">
+                <Link
+                  to="/products"
+                  preload="intent"
+                  className="expert-cta"
+                >
+                  Join Our Community
+                </Link>
+                <PillSnowCap w={560} h={100} id="expert-cta" drips={0.6} wide={1.6} lift={5} />
+              </span>
             </div>
           </div>
         </section>
 
         {/* SECTION 6, FINAL CTA */}
-        <section className="final-cta-section">
+        <section className="final-cta-section" style={{ position: "relative", isolation: "isolate" }}>
+          <FloatingFlakes seed={229} count={14} edges behind />
           <div className="final-cta-wrap">
+            <SectionSnowfall />
             <div className="final-cta-content">
               <span className="final-cta-eyebrow">
                 <span className="dot" aria-hidden />
@@ -219,13 +232,16 @@ function OurStoryPage() {
                 the hope that they can feel that way again. You can. And it
                 starts with one small step.
               </p>
-              <Link
-                to="/products"
-                preload="intent"
-                className="final-cta-primary"
-              >
-                Try Desire Today
-              </Link>
+              <span className="final-cta-wrap-btn">
+                <Link
+                  to="/products"
+                  preload="intent"
+                  className="final-cta-primary"
+                >
+                  Try Desire Today
+                </Link>
+                <PillSnowCap w={640} h={110} id="final-cta" drips={0.7} wide={1.6} lift={6} />
+              </span>
             </div>
           </div>
         </section>

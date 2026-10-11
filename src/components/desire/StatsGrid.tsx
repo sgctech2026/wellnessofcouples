@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import { FloatingFlakes } from "./christmas/FloatingFlakes";
+import { PillSnowCap } from "./PillSnowCap";
 import { useInView, animate } from "framer-motion";
 import { Link } from "@tanstack/react-router";
 import { FadeUp } from "./FadeUp";
@@ -156,6 +158,7 @@ export function StatsGrid() {
     <section
       className="relative overflow-hidden bg-white stats-section"
     >
+      <FloatingFlakes seed={21} count={14} edges />
       {/* Atmospheric overlay */}
       <div
         aria-hidden
@@ -260,28 +263,31 @@ export function StatsGrid() {
 
           <FadeUp delay={0.4}>
             <div style={{ marginTop: "2rem" }}>
-              <Link
-                to="/our-science"
-                preload="intent"
-                className="desire-stats-cta desire-stats-cta-pulse inline-flex items-center uppercase"
-                style={{
-                  gap: 10,
-                  padding: "14px 32px",
-                  background:
-                    "linear-gradient(135deg, var(--red), var(--red-deep))",
-                  color: "var(--white)",
-                  borderRadius: 100,
-                  fontFamily: "Montserrat, sans-serif",
-                  fontWeight: 700,
-                  fontSize: 12,
-                  letterSpacing: "0.2em",
-                  textDecoration: "none",
-                  boxShadow: "0 12px 30px rgba(219,38,38,0.3)",
-                  transition: "all 0.3s",
-                }}
-              >
-                View Third-Party Results <span aria-hidden>&rarr;</span>
-              </Link>
+              <span className="desire-stats-cta-wrap">
+                <Link
+                  to="/our-science"
+                  preload="intent"
+                  className="desire-stats-cta desire-stats-cta-pulse inline-flex items-center uppercase"
+                  style={{
+                    gap: 10,
+                    padding: "14px 32px",
+                    background:
+                      "linear-gradient(135deg, var(--red), var(--red-deep))",
+                    color: "var(--white)",
+                    borderRadius: 100,
+                    fontFamily: "Montserrat, sans-serif",
+                    fontWeight: 700,
+                    fontSize: 12,
+                    letterSpacing: "0.2em",
+                    textDecoration: "none",
+                    boxShadow: "0 12px 30px rgba(219,38,38,0.3)",
+                    transition: "all 0.3s",
+                  }}
+                >
+                  View Third-Party Results <span aria-hidden>&rarr;</span>
+                </Link>
+                <PillSnowCap w={700} h={100} id="stats-cta" />
+              </span>
             </div>
           </FadeUp>
         </div>

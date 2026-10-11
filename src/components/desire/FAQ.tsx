@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { FadeUp } from "./FadeUp";
+import { FloatingFlakes } from "./christmas/FloatingFlakes";
 import { getOptimizedImageUrl } from "@/utils/imageUrl";
 
 const FAQS = [
@@ -61,8 +62,9 @@ export function FAQ() {
   };
 
   return (
-    <section className="faq-section">
-      <div className="faq-container">
+    <section className="faq-section relative overflow-hidden">
+      <FloatingFlakes seed={61} count={22} edges />
+      <div className="faq-container relative z-[2]">
         {/* Header */}
         <div className="faq-header">
           <FadeUp>

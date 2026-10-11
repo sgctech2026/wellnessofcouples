@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { FloatingFlakes } from "./christmas/FloatingFlakes";
 import { FadeUp } from "./FadeUp";
 import { getOptimizedImageUrl } from "@/utils/imageUrl";
 
@@ -128,6 +129,7 @@ export function Testimonials() {
     <section
       className="relative overflow-hidden bg-white testimonials-section"
     >
+      <FloatingFlakes seed={33} count={18} edges />
       {/* Subtle atmospheric overlay */}
       <div
         aria-hidden

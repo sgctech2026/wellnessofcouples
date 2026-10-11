@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { FloatingFlakes } from "./christmas/FloatingFlakes";
 import { motion, useInView } from "framer-motion";
 import { FadeUp } from "./FadeUp";
 import { getOptimizedImageUrl } from "@/utils/imageUrl";
@@ -181,6 +182,7 @@ export function Ingredients() {
     <>
       <div className="science-glow-divider" aria-hidden />
       <section className="science-section" ref={sectionRef}>
+        <FloatingFlakes seed={47} count={32} edges />
         <div className="science-bg" aria-hidden />
         <div className="science-inner">
           <div className="science-header">

@@ -1,6 +1,7 @@
 import "@fontsource/montserrat/700.css";
 import { Link } from "@tanstack/react-router";
 import { FadeUp } from "./FadeUp";
+import { ChristmasLights } from "./christmas/ChristmasLights";
 
 const cards = [
   {
@@ -72,6 +73,8 @@ export function Guarantee() {
             "linear-gradient(135deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.6) 100%)",
         }}
       />
+
+      <ChristmasLights />
 
       <div className="relative z-[5] mx-auto max-w-[900px] text-center">
         <FadeUp>

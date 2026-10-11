@@ -24,6 +24,11 @@ const silentHormonal = "https://desirephilippines.b-cdn.net/Shop%20Page/8th%20-%
 const silentUnsafe = "https://desirephilippines.b-cdn.net/Shop%20Page/8th%20-%20THE%20SILENT%20STRUGGLE%20IN%20YOUR%20RELATIONSHIP/silent-unsafe%20(1).webp";
 const silentSpark = "https://desirephilippines.b-cdn.net/Shop%20Page/8th%20-%20THE%20SILENT%20STRUGGLE%20IN%20YOUR%20RELATIONSHIP/silent-spark%20(1).webp";
 import { LabTestedBadge } from "@/components/desire/LabTestedBadge";
+import { CardSnowCap } from "@/components/desire/CardSnowCap";
+import { PillSnowCap } from "@/components/desire/PillSnowCap";
+import { FloatingFlakes } from "@/components/desire/christmas/FloatingFlakes";
+import { SantaSleigh } from "@/components/desire/christmas/SantaSleigh";
+import { ChristmasLights } from "@/components/desire/christmas/ChristmasLights";
 
 export const Route = createFileRoute("/products")({
   component: () => <Outlet />,
@@ -628,7 +633,8 @@ function ClinicalStatsSection() {
   }, []);
 
   return (
-    <section className="clinical-stats-section">
+    <section className="clinical-stats-section" style={{ position: "relative", isolation: "isolate" }}>
+      <FloatingFlakes seed={167} count={16} edges behind />
       <div className="cs-header">
         <div className="cs-eyebrow">
           <span className="dot" aria-hidden="true" />
@@ -673,20 +679,23 @@ function ClinicalStatsSection() {
         </div>
       </div>
 
-      <div className="cs-anchor">
-        <div className="cs-anchor-num-block">
-          <div className="cs-anchor-num">
-            3,500<span>+</span>
+      <div className="relative" style={{ maxWidth: 800, margin: "1.5rem auto 0" }}>
+        <CardSnowCap radius={20} id="cs-anchor-snow" avoid={{ lg: [0, 0.1], sm: [0.25, 0.75] }} />
+        <div className="cs-anchor" style={{ margin: 0 }}>
+          <div className="cs-anchor-num-block">
+            <div className="cs-anchor-num">
+              3,500<span>+</span>
+            </div>
+            <div className="cs-anchor-num-label">Couples</div>
           </div>
-          <div className="cs-anchor-num-label">Couples</div>
-        </div>
-        <div className="cs-anchor-text">
-          <div className="cs-anchor-title">
-            Have <em>rebuilt their love life.</em>
+          <div className="cs-anchor-text">
+            <div className="cs-anchor-title">
+              Have <em>rebuilt their love life.</em>
+            </div>
+            <p className="cs-anchor-sub">
+              Trust. Intimacy. Passion. It's not gone, it just needs the right support.
+            </p>
           </div>
-          <p className="cs-anchor-sub">
-            Trust. Intimacy. Passion. It's not gone, it just needs the right support.
-          </p>
         </div>
       </div>
     </section>
@@ -810,7 +819,8 @@ export function ProductDesireMen({ initialVariant = "him" }: { initialVariant?: 
 
       <main className="pdp-main">
         {/* Section 3: Hero */}
-        <section className="pdp-hero">
+        <section className="pdp-hero" style={{ position: "relative", isolation: "isolate" }}>
+          <FloatingFlakes seed={197} count={44} edges behind />
           <div className="pdp-hero-grid">
             {/* Gallery */}
             <div className="pdp-gallery">
@@ -859,9 +869,12 @@ export function ProductDesireMen({ initialVariant = "him" }: { initialVariant?: 
                 ))}
               </div>
               <LabTestedBadge variant={variant} />
-              <Link to="/our-science" preload="intent" className="pdp-certs-cta pdp-gallery-cta">
-                VIEW THIRD PARTY RESULTS
-              </Link>
+              <div className="pdp-gallery-cta-wrap">
+                <Link to="/our-science" preload="intent" className="pdp-certs-cta pdp-gallery-cta">
+                  VIEW THIRD PARTY RESULTS
+                </Link>
+                <PillSnowCap w={900} h={110} id="gallery-cta" drips={1.25} wide={1.5} count={5} thick={10} lift={14} />
+              </div>
             </div>
 
             {/* Info */}
@@ -903,6 +916,7 @@ export function ProductDesireMen({ initialVariant = "him" }: { initialVariant?: 
                 <span className="step-line" aria-hidden />
               </div>
               <div className={`variant-segmented ${variant}`} role="tablist" aria-label="Pick your variant">
+                <CardSnowCap radius={16} id="variant-snow" lift={12} wide={1.7} avoid={{ sm: [0.4, 0.6] }} />
                 <span className="slider" aria-hidden />
                 {[
                   { id: "her", label: "For Her", icon: "♀" },
@@ -934,7 +948,8 @@ export function ProductDesireMen({ initialVariant = "him" }: { initialVariant?: 
               </div>
 
               {/* Tier stepper, shows progressive unlock path */}
-              <div className="bundle-stepper" role="tablist" aria-label="Bundle tiers">
+              <div className="bundle-stepper" role="tablist" aria-label="Bundle tiers" style={{ position: "relative" }}>
+                <CardSnowCap radius={14} id="bundle-snow" lift={10} wide={1.7} />
                 {BUNDLES.map((b, i) => {
                   const isActive = selectedBundle === b.id;
                   const isReached = selectedBundle >= b.id;
@@ -1138,7 +1153,8 @@ export function ProductDesireMen({ initialVariant = "him" }: { initialVariant?: 
         <PainPointsMarquee />
 
         {/* Section 7: Reviews Grid */}
-        <section className="reviews-section">
+        <section className="reviews-section" style={{ position: "relative", isolation: "isolate" }}>
+          <FloatingFlakes seed={71} count={16} behind />
           <div className="reviews-grid" aria-label="Customer reviews">
             {REVIEWS.map((r, i) => (
               <article key={i} className="review-card" data-review-index={i}>
@@ -1159,7 +1175,8 @@ export function ProductDesireMen({ initialVariant = "him" }: { initialVariant?: 
         </section>
 
         {/* Section 8: Real Stories */}
-        <section className="real-stories-section">
+        <section className="real-stories-section" style={{ position: "relative", isolation: "isolate" }}>
+          <FloatingFlakes seed={83} count={18} edges behind />
           <div className="stories-header">
             <div className="stories-eyebrow">
               <span className="dot" />
@@ -1240,7 +1257,8 @@ export function ProductDesireMen({ initialVariant = "him" }: { initialVariant?: 
         <SystemsSection />
 
         {/* Comparison Table */}
-        <section className="comparison-section">
+        <section className="comparison-section" style={{ position: "relative", isolation: "isolate" }}>
+          <FloatingFlakes seed={109} count={18} edges behind />
           <div className="comparison-header">
             <div className="comparison-eyebrow">
               <span className="dot" aria-hidden="true"></span>
@@ -1310,16 +1328,20 @@ export function ProductDesireMen({ initialVariant = "him" }: { initialVariant?: 
             </div>
 
             <div className="comparison-cta">
-              <button type="button" className="comparison-cta-btn">
-                View Supplement Facts
-              </button>
+              <span className="comparison-cta-wrap">
+                <button type="button" className="comparison-cta-btn">
+                  View Supplement Facts
+                </button>
+                <PillSnowCap w={600} h={100} id="comparison-cta" drips={0.55} />
+              </span>
             </div>
           </div>
         </section>
       </main>
 
         {/* Video Testimonials */}
-        <section className="pdp-vtestim">
+        <section className="pdp-vtestim" style={{ position: "relative", isolation: "isolate" }}>
+          <FloatingFlakes seed={127} count={14} edges behind />
           <h2 className="pdp-vtestim-title">See what the couples says about Desire.</h2>
           <div className="pdp-vtestim-grid">
             {[
@@ -1377,6 +1399,12 @@ export function ProductDesireMen({ initialVariant = "him" }: { initialVariant?: 
 
         {/* Brand Values, Dark Premium */}
         <section className="brand-values-section">
+          <ChristmasLights
+            curve="ellipse"
+            sag={22}
+            stops={{ lg: [0, 0.1667, 0.3333, 0.5, 0.6667, 0.8333, 1], sm: [0, 0.25, 0.5, 0.75, 1] }}
+            bulbs={{ lg: 68, sm: 26 }}
+          />
           <div className="brand-values-bridge">
             <span className="bridge-dot" aria-hidden="true" />
             Why Desire
@@ -1455,7 +1483,8 @@ export function ProductDesireMen({ initialVariant = "him" }: { initialVariant?: 
         <SilentStruggleSection />
 
         {/* Certifications & Verified Certificates */}
-        <section className="pdp-certs">
+        <section className="pdp-certs" style={{ position: "relative", isolation: "isolate" }}>
+          <FloatingFlakes seed={153} count={14} edges behind />
           <p className="pdp-certs-eyebrow">Every Ingredient Chosen For A Reason</p>
           <h3 className="pdp-certs-headline">
             Science based. <em>Verified.</em> Approved.
@@ -1480,14 +1509,19 @@ export function ProductDesireMen({ initialVariant = "him" }: { initialVariant?: 
             so you know exactly what's going into your body… and what results to expect.
           </p>
           <div className="pdp-certs-cta-wrap">
-            <Link to="/our-science" preload="intent" className="pdp-certs-cta">VIEW THIRD PARTY RESULTS</Link>
+            <span className="pdp-certs-cta-holder">
+              <Link to="/our-science" preload="intent" className="pdp-certs-cta">VIEW THIRD PARTY RESULTS</Link>
+              <PillSnowCap w={700} h={110} id="certs-cta" drips={0.7} />
+            </span>
           </div>
         </section>
 
         <ClinicalStatsSection />
 
 
-        <section className="cta-30day-section">
+        <section className="cta-30day-section" style={{ position: "relative", isolation: "isolate" }}>
+          <FloatingFlakes seed={181} count={14} edges behind />
+          <SantaSleigh />
           <div className="cta-flex-layout" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "2rem", maxWidth: "1400px", margin: "0 auto" }}>
             <SlideInX from="left" rotate={-12} style={{ flexShrink: 0 }}>
               <img
@@ -1511,7 +1545,10 @@ export function ProductDesireMen({ initialVariant = "him" }: { initialVariant?: 
                 Take it daily, follow the guide, and give your body the full 30 days. Just real intimacy back.
               </p>
               <div className="cta-row">
-                <Link to="/products" preload="intent" className="cta-btn-primary">Try Desire Today</Link>
+                <span className="cta-btn-wrap">
+                  <Link to="/products" preload="intent" className="cta-btn-primary">Try Desire Today</Link>
+                  <PillSnowCap w={650} h={144} id="cta30-btn" drips={0.85} />
+                </span>
                 <a href="#how" className="cta-btn-secondary">Learn how it works</a>
               </div>
               <div className="cta-trust">
@@ -1552,14 +1589,17 @@ export function ProductDesireMen({ initialVariant = "him" }: { initialVariant?: 
             <span className="pdp-mobile-sticky-original">₱{bundle.original.toLocaleString()}</span>
           </span>
         </div>
-        <button
-          type="button"
-          className="pdp-mobile-sticky-btn"
-          onClick={handleCheckout}
-          aria-label="Check out"
-        >
-          CHECKOUT
-        </button>
+        <span className="pdp-mobile-sticky-btn-wrap">
+          <button
+            type="button"
+            className="pdp-mobile-sticky-btn"
+            onClick={handleCheckout}
+            aria-label="Check out"
+          >
+            CHECKOUT
+          </button>
+          <PillSnowCap w={330} h={130} id="sticky-cta" drips={0.62} count={2} />
+        </span>
       </div>
 
       {zoomedFreebie && (
@@ -1749,7 +1789,8 @@ function SystemsSection() {
   const hero = variant === "him" ? HERO_HIM : HERO_HER;
 
   return (
-    <section id="how" className="systems-section">
+    <section id="how" className="systems-section" style={{ position: "relative", isolation: "isolate" }}>
+          <FloatingFlakes seed={97} count={22} edges behind />
       <div className="systems-header">
         <span className="systems-eyebrow">
           <span className="dot" aria-hidden />
@@ -1787,23 +1828,26 @@ function SystemsSection() {
         </div>
       </div>
 
-      <div className="systems-hero">
-        <div className="hero-content">
-          <span className="hero-eyebrow">
-            <span className="hero-dot" aria-hidden />
-            Comprehensive Body Support
-          </span>
-          <h3 className="hero-title" dangerouslySetInnerHTML={{ __html: hero.title }} />
-          <p className="hero-text" dangerouslySetInnerHTML={{ __html: hero.text }} />
-        </div>
-        <div className="hero-stats">
-          <div className="hero-stat">
-            <div className="hero-stat-num">6</div>
-            <div className="hero-stat-label">Body Systems</div>
+      <div className="relative" style={{ maxWidth: 1300, margin: "0 auto 1.75rem" }}>
+        <CardSnowCap radius={24} id="systems-snow" avoid={{ lg: [0, 0.3], sm: [0, 0.6] }} />
+        <div className="systems-hero" style={{ margin: 0 }}>
+          <div className="hero-content">
+            <span className="hero-eyebrow">
+              <span className="hero-dot" aria-hidden />
+              Comprehensive Body Support
+            </span>
+            <h3 className="hero-title" dangerouslySetInnerHTML={{ __html: hero.title }} />
+            <p className="hero-text" dangerouslySetInnerHTML={{ __html: hero.text }} />
           </div>
-          <div className="hero-stat">
-            <div className="hero-stat-num">8</div>
-            <div className="hero-stat-label">Ingredients</div>
+          <div className="hero-stats">
+            <div className="hero-stat">
+              <div className="hero-stat-num">6</div>
+              <div className="hero-stat-label">Body Systems</div>
+            </div>
+            <div className="hero-stat">
+              <div className="hero-stat-num">8</div>
+              <div className="hero-stat-label">Ingredients</div>
+            </div>
           </div>
         </div>
       </div>
@@ -1885,7 +1929,8 @@ function SilentStruggleSection() {
   const current = SILENT_STRUGGLES.find((s) => s.key === active) ?? SILENT_STRUGGLES[0];
 
   return (
-    <section className="pdp-silent">
+    <section className="pdp-silent" style={{ position: "relative", isolation: "isolate" }}>
+      <FloatingFlakes seed={141} count={16} edges behind />
       <h2 className="pdp-silent-title">
         THE SILENT STRUGGLE IN<br />YOUR RELATIONSHIP
       </h2>

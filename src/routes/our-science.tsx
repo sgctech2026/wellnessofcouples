@@ -3,6 +3,10 @@ import { useEffect, useState } from "react";
 import { ProductNav } from "@/components/desire/ProductNav";
 import { PdpMarquee } from "@/components/desire/PdpMarquee";
 import { Footer } from "@/components/desire/Footer";
+import { PillSnowCap } from "@/components/desire/PillSnowCap";
+import { FloatingFlakes } from "@/components/desire/christmas/FloatingFlakes";
+import { SectionSnowfall } from "@/components/desire/christmas/SectionSnowfall";
+import { ChristmasLights } from "@/components/desire/christmas/ChristmasLights";
 
 const isPdf = (url: string) => /\.pdf(?:\?|$)/i.test(url);
 const labImage = "https://desirephilippines.b-cdn.net/Our%20Science/Doctor.webp";
@@ -130,6 +134,8 @@ function OurSciencePage() {
 
       {/* SECTION 1, HERO */}
       <section className="science-hero">
+        <SectionSnowfall />
+        <ChristmasLights />
         <div className="hero-content">
           <span className="hero-eyebrow">
             <span className="dot" aria-hidden />
@@ -275,8 +281,10 @@ function OurSciencePage() {
       </section>
 
       {/* SECTION 5, FINAL CTA */}
-      <section className="final-cta-section">
+      <section className="final-cta-section" style={{ position: "relative", isolation: "isolate" }}>
+        <FloatingFlakes seed={233} count={14} edges behind />
         <div className="final-cta-wrap">
+          <SectionSnowfall />
           <div className="final-cta-content">
             <span className="final-cta-eyebrow">
               <span className="dot" aria-hidden />
@@ -288,9 +296,12 @@ function OurSciencePage() {
             <p className="final-cta-sub">
               Maybe it's the memory of how things used to feel. Maybe it's the hope that they can feel that way again. You can. And it starts with one small step.
             </p>
-            <Link to="/products" preload="intent" className="final-cta-primary">
-              Try Desire Today
-            </Link>
+            <span className="final-cta-wrap-btn">
+              <Link to="/products" preload="intent" className="final-cta-primary">
+                Try Desire Today
+              </Link>
+              <PillSnowCap w={640} h={110} id="final-cta" drips={0.7} wide={1.6} lift={6} />
+            </span>
           </div>
         </div>
       </section>

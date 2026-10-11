@@ -1,4 +1,6 @@
 import { FadeUp } from "./FadeUp";
+import { FloatingFlakes } from "./christmas/FloatingFlakes";
+import { CardSnowCap } from "./CardSnowCap";
 
 const PUBS: { name: string; src: string; height: number; href?: string }[] = [
   {
@@ -43,8 +45,11 @@ const PUBS: { name: string; src: string; height: number; href?: string }[] = [
 export function Press() {
   return (
     <section className="relative z-20 -mb-16 bg-white px-4 pt-4 md:-mb-24 md:px-8 md:pt-8">
+      <FloatingFlakes seed={5} count={6} edges />
+      <div className="relative mx-auto max-w-6xl">
+      <CardSnowCap />
       <div
-        className="relative mx-auto flex max-w-6xl flex-col items-center gap-4 overflow-hidden rounded-2xl border px-6 py-5 md:px-12 md:py-6"
+        className="relative flex flex-col items-center gap-4 overflow-hidden rounded-2xl border px-6 pt-7 pb-5 md:px-12 md:pt-8 md:pb-6"
         style={{
           background: "#0a0a0a",
           borderColor: "rgba(255,255,255,0.1)",
@@ -121,6 +126,7 @@ export function Press() {
           </div>
         </FadeUp>
         </div>
+      </div>
       </div>
     </section>
   );

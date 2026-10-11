@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { Link } from "@tanstack/react-router";
 import { FadeUp } from "./FadeUp";
 import { getOptimizedImageUrl } from "@/utils/imageUrl";
+import { PillSnowCap } from "./PillSnowCap";
 const newBottleDesignBadge = "https://desirephilippines.b-cdn.net/HomePage%20V2/Hero%20Section/new-bottle-design-9imb28-g.webp";
 
 const desireBottleHim = "https://desirephilippines.b-cdn.net/HomePage%20V2/Hero%20Section/26.webp";
@@ -95,7 +96,29 @@ export function Hero() {
         {/* LEFT */}
         <div className="hero-text-overlay flex flex-col pt-20 md:pt-0 lg:pl-24 xl:pl-36">
           <h1 className="hero-headline">
-            <span className="line-1">Feel That</span>
+            <span className="line-1">
+              <span style={{ position: "relative", display: "inline-block" }}>
+                F
+                <img
+                  src="/santa-hat.webp"
+                  alt=""
+                  aria-hidden
+                  draggable={false}
+                  style={{
+                    position: "absolute",
+                    width: "0.86em",
+                    maxWidth: "none",
+                    height: "auto",
+                    left: "-0.23em",
+                    top: "-0.32em",
+                    transform: "rotate(-8deg)",
+                    pointerEvents: "none",
+                    filter: "drop-shadow(0 3px 4px rgba(0,0,0,0.4))",
+                  }}
+                />
+              </span>
+              eel That
+            </span>
             <span className="line-2"><em>Spark</em> Again.</span>
           </h1>
 
@@ -111,9 +134,12 @@ export function Hero() {
 
           <FadeUp delay={1.2} immediate>
             <div className="hero-action-row">
-              <Link to="/products/desire-for-men" preload="intent" className="hero-cta">
-                <span className="hero-cta-text">Shop Now</span>
-              </Link>
+              <span className="hero-cta-wrap">
+                <Link to="/products/desire-for-men" preload="intent" className="hero-cta">
+                  <span className="hero-cta-text">Shop Now</span>
+                </Link>
+                <PillSnowCap wide={1.8} lift={9} inset={2} />
+              </span>
 
               <div className="hero-reviews">
                 <div className="hero-reviews-stars">
@@ -148,13 +174,16 @@ export function Hero() {
               <Bottle variant="her" delay={0.5} />
             </div>
           </div>
-          <img
-            src={newBottleDesignBadge}
-            alt="New Bottle Design"
-            className="h-auto w-[280px] md:w-[320px]"
-            loading="lazy"
-            decoding="async"
-          />
+          <div className="relative">
+            <img
+              src={newBottleDesignBadge}
+              alt="New Bottle Design"
+              className="h-auto w-[280px] md:w-[320px]"
+              loading="lazy"
+              decoding="async"
+            />
+            <PillSnowCap w={1280} h={200} id="badge-snow" wide={2.2} lift={11} inset={3} />
+          </div>
         </div>
       </div>
 

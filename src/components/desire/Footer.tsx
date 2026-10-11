@@ -1,16 +1,18 @@
 import { Link } from "@tanstack/react-router";
 import { Facebook, Instagram } from "lucide-react";
+import { FooterAmbience } from "./christmas/FooterAmbience";
 
 export function Footer() {
   return (
     <footer className="desire-footer">
       <div className="footer-overlay" aria-hidden="true" />
+      <FooterAmbience />
 
       <div className="footer-content">
         <div className="footer-grid">
           {/* LEFT */}
           <div>
-            <a href="/" className="desire-logo">
+            <a href="/" className="desire-logo relative">
               <img
                 src="https://desirephilippines.b-cdn.net/HomePage/30.png"
                 alt="DESIRE"
@@ -19,6 +21,15 @@ export function Footer() {
                 width={120}
                 height={28}
               />
+              <svg aria-hidden viewBox="-10 -10 20 20" className="footer-logo-sparkle">
+                <defs>
+                  <linearGradient id="footer-sparkle-g" x1="0" y1="-1" x2="0" y2="1">
+                    <stop offset="0" stopColor="#ffe6b0" />
+                    <stop offset="1" stopColor="#d9a24a" />
+                  </linearGradient>
+                </defs>
+                <path d="M0 -10 Q1.2 -1.2 10 0 Q1.2 1.2 0 10 Q-1.2 1.2 -10 0 Q-1.2 -1.2 0 -10Z" fill="url(#footer-sparkle-g)" />
+              </svg>
             </a>
 
             <p className="footer-story">

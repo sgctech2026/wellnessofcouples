@@ -2619,22 +2619,32 @@
   margin-left: calc(100px + 1rem);
 }
 /* "View third party results" button under the badge, aligned to main image */
-.pdp-gallery > .pdp-gallery-cta {
+/* The wrapper carries the layout + hover lift so the snow cap moves with the button */
+.pdp-gallery > .pdp-gallery-cta-wrap {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: calc(100% - 100px - 1rem);
+  margin-left: calc(100px + 1rem);
+  margin-top: 2.1rem;
+  transition: transform 0.2s ease;
+}
+.pdp-gallery > .pdp-gallery-cta-wrap:hover { transform: translateY(-2px); }
+.pdp-gallery-cta-wrap > .pdp-gallery-cta {
   display: block;
   text-align: center;
   text-decoration: none;
   box-sizing: border-box;
-  width: calc(100% - 100px - 1rem);
-  margin-left: calc(100px + 1rem);
-  margin-top: 0.6rem;
+  width: 100%;
   /* Smaller than the standalone certs CTA lower on the page */
   padding: 0.75rem 2rem;
   font-size: 0.82rem;
   position: relative;
   overflow: hidden;
 }
+.pdp-gallery-cta-wrap > .pdp-gallery-cta:hover { transform: none; }
 /* Sweeping shine across the button */
-.pdp-gallery > .pdp-gallery-cta::after {
+.pdp-gallery-cta-wrap > .pdp-gallery-cta::after {
   content: "";
   position: absolute;
   top: 0;
@@ -2656,7 +2666,7 @@
   55%, 100% { left: 130%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pdp-gallery > .pdp-gallery-cta::after { animation: none; opacity: 0; }
+  .pdp-gallery-cta-wrap > .pdp-gallery-cta::after { animation: none; opacity: 0; }
 }
 .pdp-main-image {
   flex: 1;
@@ -3736,7 +3746,9 @@
   .rating-pill { font-size: 10px; padding: 3px 8px; }
   .variant-tag { font-size: 8px; padding: 3px 8px; }
   .pdp-hero, .pdp-pain, .pdp-stats, .pdp-social, .pdp-reviews { padding-left: 1.5rem; padding-right: 1.5rem; }
-  .pdp-hero { padding-top: 1rem; padding-bottom: 2rem; }
+  /* The curved divider below pulls up 4rem over this section; leave that much plus a gap so it
+     does not cover the bottom of the last card (FAQ). */
+  .pdp-hero { padding-top: 1rem; padding-bottom: 6rem; }
   .pdp-pain-card { width: 200px; }
   .pdp-stats-left { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
   .pdp-clinical-stats { grid-template-columns: repeat(2, 1fr); }
@@ -3750,7 +3762,7 @@
   .pdp-gallery-main .pdp-thumbs { order: 2; }
   /* Badge + CTA span full width again since there's no side rail on mobile */
   .pdp-gallery > .lab-badge { width: 100%; margin-left: 0; }
-  .pdp-gallery > .pdp-gallery-cta { width: 100%; margin-left: 0; }
+  .pdp-gallery > .pdp-gallery-cta-wrap { width: 100%; margin-left: 0; }
   .pdp-main-image { width: 100%; max-width: 100%; flex: none; aspect-ratio: 1 / 1; box-sizing: border-box; border-radius: 14px; overflow: hidden; }
   .pdp-main-image-inner { position: absolute; inset: 0; }
   .pdp-main-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover !important; padding: 0 !important; box-sizing: border-box; }
@@ -7100,6 +7112,13 @@
   animation: heroShine 2.5s ease-in-out infinite;
   pointer-events: none;
 }
+.hero-cta-wrap {
+  position: relative;
+  display: inline-flex;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero-cta-wrap:hover { transform: translateY(-3px) scale(1.03); }
+.hero-cta-wrap .hero-cta:hover { transform: none; }
 .hero-cta:hover { transform: translateY(-3px) scale(1.03); }
 .hero-cta::after {
   content: '→';
@@ -9674,8 +9693,19 @@
     transform: translateY(1px);
     box-shadow: 0 4px 12px -6px rgba(219, 38, 38, 0.6);
   }
-  /* Add bottom padding so content isn't hidden behind sticky bar */
-  body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  /* Wrapper so the snow cap presses down together with the button */
+  .pdp-mobile-sticky-btn-wrap {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+  }
+  .pdp-mobile-sticky-btn-wrap:active { transform: translateY(1px); }
+  .pdp-mobile-sticky-btn-wrap .pdp-mobile-sticky-btn:active { transform: none; }
+  /* Leave room so the sticky bar doesn't cover the end of the page. Only pages that actually render
+     the bar get this, and the room is added inside the footer so its background runs to the bottom
+     instead of leaving a cream strip. */
+  body:has(.pdp-mobile-sticky) .desire-footer { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
 }
 
 /* Trustpilot-style rating */
@@ -10583,4 +10613,248 @@
   .ecp-headline { font-size: 2rem; }
   .ecp-headline-sub { font-size: 1.05rem; }
   .ecp-brand { margin-bottom: 10px; }
+}
+
+/* Floating snowflakes (Christmas) */
+.fx-flake {
+  position: absolute;
+  opacity: 0;
+  animation: fxFlakeFloat 12s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+.fx-flake-spin { animation: fxFlakeSpin 8s ease-in-out infinite alternate; }
+@keyframes fxFlakeFloat {
+  0%   { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+  20%  { opacity: var(--o, 0.6); }
+  80%  { opacity: var(--o, 0.6); }
+  100% { opacity: 0; transform: translate(var(--dx, 20px), var(--dy, 80px)) rotate(var(--rot, 40deg)); }
+}
+@keyframes fxFlakeSpin {
+  from { transform: rotate(-18deg) scale(1); }
+  to   { transform: rotate(18deg) scale(1.08); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fx-flake, .fx-flake-spin { animation: none; }
+  .fx-flake { opacity: calc(var(--o, 0.6) * 0.7); }
+}
+
+/* Stats CTA: wrapper pulses/scales so the snow cap grows with the button */
+.desire-stats-cta-wrap {
+  position: relative;
+  display: inline-flex;
+  animation: desireStatsWrapPulse 1.6s ease-in-out infinite;
+  will-change: transform;
+}
+.desire-stats-cta-wrap .desire-stats-cta-pulse {
+  animation: desireStatsCtaGlow 1.6s ease-in-out infinite;
+}
+@keyframes desireStatsWrapPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+@keyframes desireStatsCtaGlow {
+  0%, 100% { box-shadow: 0 12px 30px rgba(219, 38, 38, 0.30); }
+  50% { box-shadow: 0 18px 42px rgba(219, 38, 38, 0.5); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .desire-stats-cta-wrap, .desire-stats-cta-wrap .desire-stats-cta-pulse { animation: none; }
+}
+
+/* Twinkling Christmas light bulbs */
+.fx-bulb {
+  position: absolute;
+  width: 9px;
+  height: 13px;
+  margin-left: -4.5px;
+  border-radius: 50% 50% 50% 50% / 55% 55% 45% 45%;
+  background: radial-gradient(circle at 40% 30%, #fff 0%, var(--c) 45%, var(--c) 100%);
+  box-shadow: 0 0 10px 3px var(--c);
+  animation: fxTwinkle 2.4s ease-in-out infinite;
+}
+.fx-bulb::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -4px;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 1px;
+  background: #2a1a14;
+}
+@keyframes fxTwinkle {
+  0%, 100% { opacity: 0.45; filter: brightness(0.75); box-shadow: 0 0 5px 1px var(--c); }
+  50% { opacity: 1; filter: brightness(1.3); box-shadow: 0 0 14px 5px var(--c); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fx-bulb { animation: none; opacity: 0.9; }
+}
+
+/* ===== Footer: quiet Christmas evening ===== */
+.fx-footer-branch {
+  position: absolute;
+  top: 0;
+  width: 360px;
+  height: 200px;
+}
+@media (max-width: 640px) {
+  .fx-footer-branch { transform-origin: top left; scale: 0.6; }
+}
+.fx-glow-dot {
+  fill: #ffd9a0;
+  filter: drop-shadow(0 0 4px #ffc77a) drop-shadow(0 0 9px rgba(255, 190, 110, 0.7));
+  animation: fxGlowDot 3.4s ease-in-out infinite;
+}
+@keyframes fxGlowDot {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.95; }
+}
+.fx-bokeh {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 205, 130, var(--a, 0.12)) 0%, rgba(255, 190, 110, calc(var(--a, 0.12) * 0.5)) 45%, rgba(255, 190, 110, 0) 72%);
+  animation: fxBokeh 8s ease-in-out infinite;
+}
+@keyframes fxBokeh {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+.fx-footer-floor {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 130px;
+  background: linear-gradient(to top, rgba(255, 190, 110, 0.07), rgba(255, 190, 110, 0));
+}
+.fx-speck {
+  position: absolute;
+  border-radius: 50%;
+  background: #ffd9a0;
+  box-shadow: 0 0 6px 1px rgba(255, 200, 120, 0.6);
+  opacity: 0;
+  animation: fxSpeck 4s ease-in-out infinite;
+}
+@keyframes fxSpeck {
+  0%, 100% { opacity: 0.04; }
+  50% { opacity: 0.6; }
+}
+.footer-logo-sparkle {
+  position: absolute;
+  top: -8px;
+  right: -20px;
+  width: 15px;
+  height: 15px;
+  filter: drop-shadow(0 0 5px rgba(255, 205, 130, 0.7));
+  animation: fxSparkle 3.2s ease-in-out infinite;
+}
+@keyframes fxSparkle {
+  0%, 100% { transform: scale(0.8) rotate(0deg); opacity: 0.75; }
+  50% { transform: scale(1.1) rotate(18deg); opacity: 1; }
+}
+/* Warm glow shared by the closing CTAs (guarantee + footer). Uses filter so it never fights
+   the pulse-ring box-shadow animation on the guarantee button. */
+.footer-cta,
+.desire-guarantee-cta {
+  filter: drop-shadow(0 0 14px rgba(255, 196, 120, 0.32));
+}
+@media (prefers-reduced-motion: reduce) {
+  .fx-glow-dot, .fx-bokeh, .fx-speck, .footer-logo-sparkle { animation: none; }
+  .fx-speck { opacity: 0.25; }
+}
+
+/* Comparison CTA: wrapper lifts on hover so the snow cap moves with the button */
+.comparison-cta-wrap {
+  position: relative;
+  display: inline-flex;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.comparison-cta-wrap:hover { transform: translateY(-2px); }
+.comparison-cta-wrap .comparison-cta-btn:hover { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .comparison-cta-wrap { transition: none; }
+}
+
+/* 30-day CTA: wrapper lifts on hover so the snow cap moves with the button */
+.cta-btn-wrap {
+  position: relative;
+  display: inline-flex;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.cta-btn-wrap:hover { transform: translateY(-3px); }
+.cta-btn-wrap .cta-btn-primary:hover { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .cta-btn-wrap { transition: none; }
+}
+
+/* Certificates CTA: wrapper lifts on hover so the snow cap moves with the button */
+.pdp-certs-cta-holder {
+  position: relative;
+  display: inline-flex;
+  transition: transform 0.2s ease;
+}
+.pdp-certs-cta-holder:hover { transform: translateY(-2px); }
+.pdp-certs-cta-holder .pdp-certs-cta:hover { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .pdp-certs-cta-holder { transition: none; }
+}
+
+/* Our Story / Our Science CTAs: wrappers lift on hover so the snow cap moves with the button */
+.expert-cta-wrap,
+.final-cta-wrap-btn {
+  position: relative;
+  display: inline-flex;
+  transition: transform 0.3s;
+}
+.expert-cta-wrap { margin-top: 1rem; }
+.expert-cta-wrap:hover { transform: translateY(-2px); }
+.final-cta-wrap-btn:hover { transform: translateY(-3px); }
+.expert-cta-wrap .expert-cta { margin-top: 0; }
+.expert-cta-wrap .expert-cta:hover,
+.final-cta-wrap-btn .final-cta-primary:hover { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .expert-cta-wrap, .final-cta-wrap-btn { transition: none; }
+}
+
+/* Santa's sleigh: crosses the section left-to-right, then rests off-screen before the next pass */
+.fx-sleigh-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 90px;
+  z-index: 0;
+  pointer-events: none;
+}
+.fx-sleigh {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-340px, 0);
+  animation: fxSleighFly 28s linear infinite;
+  animation-delay: 2s;
+  filter: drop-shadow(0 6px 8px rgba(60, 20, 20, 0.22));
+  will-change: transform;
+}
+@keyframes fxSleighFly {
+  0%   { transform: translate(-340px, 14px) rotate(-3deg); }
+  8%   { transform: translate(calc(14vw - 340px), 2px) rotate(-5deg); }
+  17%  { transform: translate(calc(45vw - 170px), 16px) rotate(-2deg); }
+  26%  { transform: translate(calc(80vw - 100px), 0) rotate(-5deg); }
+  32%, 100% { transform: translate(calc(100vw + 60px), 10px) rotate(-3deg); }
+}
+@media (max-width: 640px) {
+  .fx-sleigh { width: 170px; height: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fx-sleigh-track { display: none; }
+}
+
+
+/* Phones: the hero grid clips overflow, which cut off the snow caps' side overhang. Widen its clip
+   box a little (padding) and pull it back with a negative margin so the layout does not move. */
+@media (max-width: 640px) {
+  .pdp-hero-grid {
+    padding-inline: 14px !important;
+    margin-inline: -14px !important;
+    width: calc(100% + 28px) !important;
+    max-width: calc(100% + 28px) !important;
+  }
 }
