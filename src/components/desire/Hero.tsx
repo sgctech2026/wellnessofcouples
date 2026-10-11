@@ -4,7 +4,6 @@ import { Link } from "@tanstack/react-router";
 import { FadeUp } from "./FadeUp";
 import { getOptimizedImageUrl } from "@/utils/imageUrl";
 import { PillSnowCap } from "./PillSnowCap";
-const newBottleDesignBadge = "https://desirephilippines.b-cdn.net/HomePage%20V2/Hero%20Section/new-bottle-design-9imb28-g.webp";
 
 const desireBottleHim = "https://desirephilippines.b-cdn.net/HomePage%20V2/Hero%20Section/26.webp";
 const desireBottle = "https://desirephilippines.b-cdn.net/HomePage%20V2/Hero%20Section/27.webp";
@@ -173,16 +172,6 @@ export function Hero() {
             <div className="transition-transform duration-500 ease-out group-hover/bottles:scale-95 hover:!scale-110">
               <Bottle variant="her" delay={0.5} />
             </div>
-          </div>
-          <div className="relative">
-            <img
-              src={newBottleDesignBadge}
-              alt="New Bottle Design"
-              className="h-auto w-[280px] md:w-[320px]"
-              loading="lazy"
-              decoding="async"
-            />
-            <PillSnowCap w={1280} h={200} id="badge-snow" wide={2.2} lift={11} inset={3} />
           </div>
         </div>
       </div>
