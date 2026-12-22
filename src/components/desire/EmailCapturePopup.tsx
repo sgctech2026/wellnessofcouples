@@ -16,7 +16,7 @@ const POPUP_BG_MOBILE =
 
 // Same public Email Router endpoint used at checkout.
 const EMAIL_ROUTER =
-  "https://zaigkluzridnzefclser.supabase.co/functions/v1/subscribe?brand=desire-philippines";
+  "https://rrrtmwybwqquyyfxmcex.supabase.co/functions/v1/subscribe?brand=desire-philippines";
 
 export function EmailCapturePopup() {
   const navigate = useNavigate();

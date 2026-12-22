@@ -362,7 +362,7 @@ function CheckoutPage() {
          omitted if Pancake returned none, so the email is never lost. */
       if (emailValid) {
         fetch(
-          "https://zaigkluzridnzefclser.supabase.co/functions/v1/subscribe?brand=desire-philippines",
+          "https://rrrtmwybwqquyyfxmcex.supabase.co/functions/v1/subscribe?brand=desire-philippines",
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },

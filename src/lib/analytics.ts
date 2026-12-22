@@ -2,9 +2,9 @@
 // All tracking runs client-side. Anon inserts allowed via RLS policies (see SQL).
 import { createClient } from "@supabase/supabase-js";
 
-const ANALYTICS_URL = "https://zaigkluzridnzefclser.supabase.co";
+const ANALYTICS_URL = "https://rrrtmwybwqquyyfxmcex.supabase.co";
 const ANALYTICS_ANON =
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InphaWdrbHV6cmlkbnplZmNsc2VyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM5OTczMDMsImV4cCI6MjA5OTU3MzMwM30.KviBbsBPEsrP4mbxHwxm3ywm1QyoczSRgIJqLJBb3h0";
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJycnRtd3lid3FxdXl5ZnhtY2V4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3ODcwMDYsImV4cCI6MjExMjM2MzAwNn0.EXMOoGYo9CsIY0GlKfQYwf5sZUwQjVAyJYaURxfoMBk";
 
 // Brand tag — one shared analytics DB serves many brands. Every row is
 // stamped with this so each site's /admin only sees its own data.
@@ -20,6 +20,7 @@ export function analyticsClient(): any {
   if (typeof window === "undefined") return null;
   if (_client) return _client;
   _client = createClient(ANALYTICS_URL, ANALYTICS_ANON, {
+    db: { schema: "email" },
     auth: { persistSession: false, autoRefreshToken: false, storage: undefined },
   });
   return _client;

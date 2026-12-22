@@ -223,7 +223,7 @@ export function buildCartRestoreUrl(items: CartItem[]): string {
 
 const EMAIL_KEY = "desire_lead_email";
 const EMAIL_ROUTER =
-  "https://zaigkluzridnzefclser.supabase.co/functions/v1/subscribe?brand=desire-philippines";
+  "https://rrrtmwybwqquyyfxmcex.supabase.co/functions/v1/subscribe?brand=desire-philippines";
 const EMAIL_RX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 let abandonTimer: ReturnType<typeof setTimeout> | null = null;
