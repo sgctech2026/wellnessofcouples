@@ -29,7 +29,11 @@ function Reindeer({ lead = false }: { lead?: boolean }) {
   );
 }
 
+const CHRISTMAS_ON = false;
+
 export function SantaSleigh({ top = "1.25rem", size = 250 }: { top?: string; size?: number }) {
+  // Christmas theme is off (owner, 2026-12-30). Delete this line to bring it back.
+  if (!CHRISTMAS_ON) return null;
   return (
     <div aria-hidden className="fx-sleigh-track" style={{ top }}>
       <svg

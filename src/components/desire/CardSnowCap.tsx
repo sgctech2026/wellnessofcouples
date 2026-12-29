@@ -89,6 +89,8 @@ function Layer({ w, d, id, className, lift, squash, inset = 0 }: { w: number; d:
 
 // `radius` is the card's corner radius in px. `avoid` lists horizontal ranges (0..1 of the card
 // width) where drips are skipped, e.g. over a left-aligned eyebrow, per breakpoint.
+const CHRISTMAS_ON = false;
+
 export function CardSnowCap({
   radius = 16,
   id = "card-snow",
@@ -104,6 +106,8 @@ export function CardSnowCap({
   squash?: number; // <1 flattens the cap vertically (shorter drips and band) for small elements
   lift?: number; // raise the whole cap by this many px (for cards with little top padding)
 }) {
+  // Christmas theme is off (owner, 2026-12-30). Delete this line to bring it back.
+  if (!CHRISTMAS_ON) return null;
   const lg = useMemo(
     () => build(1200, radius, without(DRIPS_LG, avoid?.lg).map((dr) => ({ ...dr, hw: dr.hw * wide }))),
     [radius, wide, avoid?.lg?.[0], avoid?.lg?.[1]],

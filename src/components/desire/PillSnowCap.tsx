@@ -91,6 +91,8 @@ function Sparkle({ x, y, r, o }: { x: number; y: number; r: number; o: number })
 }
 
 // `drips` scales the size of the hanging drips (1 = default); `count` is how many hang (2 to 5).
+const CHRISTMAS_ON = false;
+
 export function PillSnowCap({
   w = 650,
   h = 200,
@@ -112,6 +114,8 @@ export function PillSnowCap({
   thick?: number; // extra snow depth in viewBox units: a fuller band above the drips
   lift?: number; // raises the whole cap by this many px so less of it sits on the button face
 }) {
+  // Christmas theme is off (owner, 2026-12-30). Delete this line to bring it back.
+  if (!CHRISTMAS_ON) return null;
   const D = buildPath(w, h, drips, count, wide, thick);
   const v = h / 200;
   return (

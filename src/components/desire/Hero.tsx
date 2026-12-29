@@ -96,27 +96,7 @@ export function Hero() {
         <div className="hero-text-overlay flex flex-col pt-20 md:pt-0 lg:pl-24 xl:pl-36">
           <h1 className="hero-headline">
             <span className="line-1">
-              <span style={{ position: "relative", display: "inline-block" }}>
-                F
-                <img
-                  src="/santa-hat.webp"
-                  alt=""
-                  aria-hidden
-                  draggable={false}
-                  style={{
-                    position: "absolute",
-                    width: "0.86em",
-                    maxWidth: "none",
-                    height: "auto",
-                    left: "-0.23em",
-                    top: "-0.32em",
-                    transform: "rotate(-8deg)",
-                    pointerEvents: "none",
-                    filter: "drop-shadow(0 3px 4px rgba(0,0,0,0.4))",
-                  }}
-                />
-              </span>
-              eel That
+              Feel That
             </span>
             <span className="line-2"><em>Spark</em> Again.</span>
           </h1>

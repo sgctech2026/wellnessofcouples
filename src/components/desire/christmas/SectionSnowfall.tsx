@@ -17,6 +17,8 @@ const rand = (a: number, b: number) => a + Math.random() * (b - a);
 // `slope` slants the fall: 0 = straight down, 0.7 = drifts left ~0.7px per px fallen (enters from the
 // top and right edges, like embers blown across). `from` (0..1) is where along the width the snow
 // starts: 0.5 = only the right half is a source, so the left stays clear. `z` is the stacking order.
+const CHRISTMAS_ON = false;
+
 export function SectionSnowfall({
   density = 1,
   slope = 0,
@@ -30,6 +32,8 @@ export function SectionSnowfall({
   z?: number;
   className?: string;
 }) {
+  // Christmas theme is off (owner, 2026-12-30). Delete this line to bring it back.
+  if (!CHRISTMAS_ON) return null;
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {

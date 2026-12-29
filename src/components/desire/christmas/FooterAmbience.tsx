@@ -93,7 +93,11 @@ const SPECKS = (() => {
   }));
 })();
 
+const CHRISTMAS_ON = false;
+
 export function FooterAmbience() {
+  // Christmas theme is off (owner, 2026-12-30). Delete this line to bring it back.
+  if (!CHRISTMAS_ON) return null;
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 z-[3] overflow-hidden">
       <Branches />

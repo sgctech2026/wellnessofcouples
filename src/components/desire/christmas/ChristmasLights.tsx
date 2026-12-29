@@ -107,6 +107,8 @@ function Strand({ data, className }: { data: Built; className: string }) {
 // divider, which must allow overflow), "ellipse" = a half-ellipse white cap drawn by a section's
 // ::after. Steeper edges need more (shorter) swags so the wire hugs the edge instead of cutting
 // across it; override with `swags` / `per` (bulbs per swag) as `{ lg, sm }`.
+const CHRISTMAS_ON = false;
+
 export function ChristmasLights({
   sag = 26,
   curve = "flat",
@@ -125,6 +127,8 @@ export function ChristmasLights({
   stops?: { lg: number[]; sm: number[] };
   bulbs?: { lg: number; sm: number };
 }) {
+  // Christmas theme is off (owner, 2026-12-30). Delete this line to bring it back.
+  if (!CHRISTMAS_ON) return null;
   const kind: Curve = curved ? "pain" : curve;
   const key = JSON.stringify([sag, kind, swags, per, stops, bulbs]);
   const { desktop, mobile } = useMemo(() => {

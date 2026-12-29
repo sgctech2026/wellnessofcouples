@@ -73,6 +73,8 @@ function Crystal() {
 // Soft snowflakes that drift downward, sway and fade in/out. Decorative only.
 // `behind` sends the flakes behind the section's content (use with `isolation: isolate` on the section
 // when the content itself isn't positioned).
+const CHRISTMAS_ON = false;
+
 export function FloatingFlakes({
   seed = 7,
   count = 26,
@@ -84,6 +86,8 @@ export function FloatingFlakes({
   edges?: boolean;
   behind?: boolean;
 }) {
+  // Christmas theme is off (owner, 2026-12-30). Delete this line to bring it back.
+  if (!CHRISTMAS_ON) return null;
   const flakes = useMemo(() => makeFlakes(count, seed, edges), [count, seed, edges]);
   return (
     <div aria-hidden className={`fx-flakes pointer-events-none absolute inset-0 overflow-hidden${behind ? " -z-10" : ""}`}>
