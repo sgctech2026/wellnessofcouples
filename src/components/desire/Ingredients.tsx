@@ -13,7 +13,7 @@ type Ingredient = {
   image?: string;
 };
 
-const INGREDIENTS: { women: Ingredient[]; men: Ingredient[] } = {
+export const INGREDIENTS: { women: Ingredient[]; men: Ingredient[] } = {
   women: [
     { number: "01", amount: "300mg per serving", name: "Ashwagandha", desc: "Supports stress control, mood balance, and hormonal wellness. Helps regulate cortisol, promoting calmer energy and emotional stability.", image: "https://desirephilippines.b-cdn.net/HomePage%20V2/6th%20-%20The%20Science%20Behind/For%20Women/12%20(1).webp" },
     { number: "02", amount: "300mg per serving", name: "Red Maca Root", desc: "Supports libido, stamina, and natural hormonal balance. Promotes sustained energy without overstimulation.", image: "https://desirephilippines.b-cdn.net/HomePage%20V2/6th%20-%20The%20Science%20Behind/For%20Women/13%20(1).webp" },

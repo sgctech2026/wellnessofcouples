@@ -47,7 +47,7 @@ const MARQUEE_ITEMS = [
   "★ AND IN 2 WEEKS, YOU FEEL THE SPARK COMING BACK",
 ];
 
-const PRODUCT_IMAGES_HIM = [
+export const PRODUCT_IMAGES_HIM = [
   { label: "Hero Shot", src: "https://desirephilippines.b-cdn.net/Shop%20Page/CRO%20Section/Him/(NEW)%20MAIN%201%20(1)%20(1).webp" },
   { label: "Hero Shot 2", src: "https://desirephilippines.b-cdn.net/Shop%20Page/CRO%20Section/Him/(NEW)%20MAIN%202%20(1)%20(1).webp" },
   { label: "Benefits", src: "https://desirephilippines.b-cdn.net/Shop%20Page/CRO%20Section/Him/(NEW)%20MAIN%203%20(1).webp" },
@@ -69,7 +69,7 @@ const PRODUCT_IMAGES_COUPLE = [
   { label: "Bundle", src: "https://desirephilippines.b-cdn.net/Shop%20Page/CRO%20Section/Couples/Man%20Testimonial.webp" },
 ];
 
-const BUNDLES_HIM = [
+export const BUNDLES_HIM = [
   { id: 1, name: "1 Bottle", tierLabel: "1 Bottle", tierSub: "30-day supply", original: 1798, price: 899, supply: "30-day supply", perDay: 30, badge: null as string | null, isPopular: false },
   { id: 2, name: "2 Bottles", tierLabel: "2 Bottles", tierSub: "+3 E-Books", original: 2499, price: 1598, supply: "60-day supply", perDay: 27, badge: "Save 12%", isPopular: false },
   { id: 3, name: "3 Bottles", tierLabel: "3 Bottles", tierSub: "+6 Freebies", original: 4599, price: 2097, supply: "90-day supply", perDay: 23, badge: null, isPopular: true },
@@ -82,7 +82,7 @@ const BUNDLES_COUPLE = [
 
 // Freebies that progressively unlock as the customer upgrades bundles.
 // 1 Bottle: all locked. 2 Bottles: first 3 unlocked. 3 Bottles & Couple: all unlocked.
-const FREEBIES = [
+export const FREEBIES = [
   { id: "ebook-1", title: "Stay in Love Forever", kind: "E-Book", img: "https://desirephilippines.b-cdn.net/Shop%20Page/CRO%20Section/E-books/Stay%20in%20Love%20Forever%20-%20Desire%20Ebook%204%20(1).webp", unlockHim: 2, unlockCouple: 1 },
   { id: "ebook-2", title: "The Art of Foreplay", kind: "E-Book", img: "https://desirephilippines.b-cdn.net/Shop%20Page/CRO%20Section/E-books/The%20Art%20of%20Foreplay%20-%20Desire%20Ebook%203%20(1).webp", unlockHim: 2, unlockCouple: 1 },
   { id: "ebook-3", title: "The Relationship Recharge", kind: "E-Book", img: "https://desirephilippines.b-cdn.net/Shop%20Page/CRO%20Section/E-books/ChatGPT%20Image%20May%2013%2C%202026%2C%2003_47_13%20PM%20(1).webp", unlockHim: 2, unlockCouple: 1 },
@@ -90,7 +90,7 @@ const FREEBIES = [
   { id: "ebook-5", title: "The Secret Pleasure Guide for Men", kind: "E-Book", img: "https://desirephilippines.b-cdn.net/Shop%20Page/CRO%20Section/E-books/The%20Secret%20Pleasure%20Guide%20for%20Men%20-%20Desire%20Ebook%201%20(1).webp", unlockHim: 3, unlockCouple: 2 },
   { id: "ebook-6", title: "The Art of Seduction for Couples", kind: "E-Book", img: "https://desirephilippines.b-cdn.net/Shop%20Page/CRO%20Section/E-books/ChatGPT%20Image%20May%2013%2C%202026%2C%2003_46_54%20PM%20(1).webp", unlockHim: 3, unlockCouple: 2 },
 ] as const;
-const FREEBIES_TOTAL_WORTH = 2500;
+export const FREEBIES_TOTAL_WORTH = 2500;
 
 const PAIN_POINTS = [
   { title: "Can't Last Long as You Want", img: pain1 },
@@ -109,7 +109,7 @@ const STATS = [
 ];
 
 type ReviewQuotePart = { text: string; em?: boolean };
-const REVIEWS: { rating: string; variant: string; quote: ReviewQuotePart[]; author: string }[] = [
+export const REVIEWS: { rating: string; variant: string; quote: ReviewQuotePart[]; author: string }[] = [
   {
     rating: "4.8",
     variant: "For Him",

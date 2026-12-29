@@ -22,6 +22,7 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProductsIndexRouteImport } from './routes/products.index'
 import { Route as ProductsDswRouteImport } from './routes/products.dsw'
+import { Route as ProductsDesireForMenKitRouteImport } from './routes/products.desire-for-men-kit'
 import { Route as ProductsDesireForMenRouteImport } from './routes/products.desire-for-men'
 import { Route as ProductsDesireForCouple2bottles159800RouteImport } from './routes/products.desire-for-couple-2bottles-1-598-00'
 import { Route as ApiMetaCapiRouteImport } from './routes/api/meta-capi'
@@ -92,6 +93,11 @@ const ProductsDswRoute = ProductsDswRouteImport.update({
   path: '/dsw',
   getParentRoute: () => ProductsRoute,
 } as any)
+const ProductsDesireForMenKitRoute = ProductsDesireForMenKitRouteImport.update({
+  id: '/desire-for-men-kit',
+  path: '/desire-for-men-kit',
+  getParentRoute: () => ProductsRoute,
+} as any)
 const ProductsDesireForMenRoute = ProductsDesireForMenRouteImport.update({
   id: '/desire-for-men',
   path: '/desire-for-men',
@@ -130,6 +136,7 @@ export interface FileRoutesByFullPath {
   '/api/meta-capi': typeof ApiMetaCapiRoute
   '/products/desire-for-couple-2bottles-1-598-00': typeof ProductsDesireForCouple2bottles159800Route
   '/products/desire-for-men': typeof ProductsDesireForMenRoute
+  '/products/desire-for-men-kit': typeof ProductsDesireForMenKitRoute
   '/products/dsw': typeof ProductsDswRoute
   '/products/': typeof ProductsIndexRoute
 }
@@ -148,6 +155,7 @@ export interface FileRoutesByTo {
   '/api/meta-capi': typeof ApiMetaCapiRoute
   '/products/desire-for-couple-2bottles-1-598-00': typeof ProductsDesireForCouple2bottles159800Route
   '/products/desire-for-men': typeof ProductsDesireForMenRoute
+  '/products/desire-for-men-kit': typeof ProductsDesireForMenKitRoute
   '/products/dsw': typeof ProductsDswRoute
   '/products': typeof ProductsIndexRoute
 }
@@ -168,6 +176,7 @@ export interface FileRoutesById {
   '/api/meta-capi': typeof ApiMetaCapiRoute
   '/products/desire-for-couple-2bottles-1-598-00': typeof ProductsDesireForCouple2bottles159800Route
   '/products/desire-for-men': typeof ProductsDesireForMenRoute
+  '/products/desire-for-men-kit': typeof ProductsDesireForMenKitRoute
   '/products/dsw': typeof ProductsDswRoute
   '/products/': typeof ProductsIndexRoute
 }
@@ -189,6 +198,7 @@ export interface FileRouteTypes {
     | '/api/meta-capi'
     | '/products/desire-for-couple-2bottles-1-598-00'
     | '/products/desire-for-men'
+    | '/products/desire-for-men-kit'
     | '/products/dsw'
     | '/products/'
   fileRoutesByTo: FileRoutesByTo
@@ -207,6 +217,7 @@ export interface FileRouteTypes {
     | '/api/meta-capi'
     | '/products/desire-for-couple-2bottles-1-598-00'
     | '/products/desire-for-men'
+    | '/products/desire-for-men-kit'
     | '/products/dsw'
     | '/products'
   id:
@@ -226,6 +237,7 @@ export interface FileRouteTypes {
     | '/api/meta-capi'
     | '/products/desire-for-couple-2bottles-1-598-00'
     | '/products/desire-for-men'
+    | '/products/desire-for-men-kit'
     | '/products/dsw'
     | '/products/'
   fileRoutesById: FileRoutesById
@@ -339,6 +351,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductsDswRouteImport
       parentRoute: typeof ProductsRoute
     }
+    '/products/desire-for-men-kit': {
+      id: '/products/desire-for-men-kit'
+      path: '/desire-for-men-kit'
+      fullPath: '/products/desire-for-men-kit'
+      preLoaderRoute: typeof ProductsDesireForMenKitRouteImport
+      parentRoute: typeof ProductsRoute
+    }
     '/products/desire-for-men': {
       id: '/products/desire-for-men'
       path: '/desire-for-men'
@@ -373,6 +392,7 @@ declare module '@tanstack/react-router' {
 interface ProductsRouteChildren {
   ProductsDesireForCouple2bottles159800Route: typeof ProductsDesireForCouple2bottles159800Route
   ProductsDesireForMenRoute: typeof ProductsDesireForMenRoute
+  ProductsDesireForMenKitRoute: typeof ProductsDesireForMenKitRoute
   ProductsDswRoute: typeof ProductsDswRoute
   ProductsIndexRoute: typeof ProductsIndexRoute
 }
@@ -381,6 +401,7 @@ const ProductsRouteChildren: ProductsRouteChildren = {
   ProductsDesireForCouple2bottles159800Route:
     ProductsDesireForCouple2bottles159800Route,
   ProductsDesireForMenRoute: ProductsDesireForMenRoute,
+  ProductsDesireForMenKitRoute: ProductsDesireForMenKitRoute,
   ProductsDswRoute: ProductsDswRoute,
   ProductsIndexRoute: ProductsIndexRoute,
 }
