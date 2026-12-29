@@ -16,13 +16,13 @@ function Logo() {
   return (
     <Link to="/" className="pnav-logo" aria-label="DESIRE, Home">
       <img
-        src="https://desirephilippines.b-cdn.net/HomePage/34.png"
+        src="https://hub.stalliondigitalteam.app/w/3b8bed7d-28c4-4297-a828-d3ffd6f76fbe/wellnessofcouples/desire-logo-black.webp"
         alt="DESIRE"
-        style={{ height: 28, width: "auto", display: "block" }}
+        style={{ height: 40, width: "auto", display: "block" }}
         loading="eager"
         decoding="async"
         width={120}
-        height={28}
+        height={40}
       />
     </Link>
   );

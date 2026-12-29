@@ -498,7 +498,7 @@ export function MenKitPage() {
             <div className="mk-compare-row head" role="row">
               <span role="columnheader" />
               <span role="columnheader" className="mk-col-desire">
-                <img src="https://desirephilippines.b-cdn.net/logo/black%20logo.webp" alt="DESIRE" width={110} height={36} />
+                <img src="https://hub.stalliondigitalteam.app/w/3b8bed7d-28c4-4297-a828-d3ffd6f76fbe/wellnessofcouples/desire-logo-black.webp" alt="DESIRE" width={110} height={36} />
               </span>
               <span role="columnheader">Pill-Type<br />Boosters</span>
             </div>

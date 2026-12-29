@@ -138,12 +138,12 @@ export const Route = createRootRoute({
       {
         rel: "preload",
         as: "image",
-        href: "https://desirephilippines.b-cdn.net/HomePage/white.webp",
+        href: "https://hub.stalliondigitalteam.app/w/3b8bed7d-28c4-4297-a828-d3ffd6f76fbe/wellnessofcouples/desire-logo-white.webp",
       },
       {
         rel: "preload",
         as: "image",
-        href: "https://desirephilippines.b-cdn.net/HomePage/Asset%207.webp",
+        href: "https://hub.stalliondigitalteam.app/w/3b8bed7d-28c4-4297-a828-d3ffd6f76fbe/wellnessofcouples/desire-logo-black.webp",
       },
     ],
   }),

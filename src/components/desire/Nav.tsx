@@ -64,14 +64,14 @@ export function Nav({ lightBg = false }: { lightBg?: boolean } = {}) {
           aria-label="DESIRE, Home"
         >
           <img
-            src={scrolled || lightBg ? "https://desirephilippines.b-cdn.net/HomePage/Asset%207.webp" : "https://desirephilippines.b-cdn.net/HomePage/white.webp"}
+            src={scrolled || lightBg ? "https://hub.stalliondigitalteam.app/w/3b8bed7d-28c4-4297-a828-d3ffd6f76fbe/wellnessofcouples/desire-logo-black.webp" : "https://hub.stalliondigitalteam.app/w/3b8bed7d-28c4-4297-a828-d3ffd6f76fbe/wellnessofcouples/desire-logo-white.webp"}
             alt="DESIRE"
-            style={{ height: 28, width: "auto", display: "block" }}
+            style={{ height: 40, width: "auto", display: "block" }}
             loading="eager"
             fetchPriority="high"
             decoding="async"
             width={120}
-            height={28}
+            height={40}
           />
         </Link>
 

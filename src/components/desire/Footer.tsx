@@ -14,7 +14,7 @@ export function Footer() {
           <div>
             <a href="/" className="desire-logo relative">
               <img
-                src="https://desirephilippines.b-cdn.net/HomePage/30.png"
+                src="https://hub.stalliondigitalteam.app/w/3b8bed7d-28c4-4297-a828-d3ffd6f76fbe/wellnessofcouples/desire-logo-white.webp"
                 alt="DESIRE"
                 loading="lazy"
                 decoding="async"
