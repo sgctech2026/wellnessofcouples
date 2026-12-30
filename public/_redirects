@@ -2,6 +2,7 @@
 # before the SPA catch-all or they get swallowed by index.html.
 /api/meta-capi  /.netlify/functions/meta-capi  200
 /api/download   /.netlify/functions/download   200
+/api/gummies-checkout  /.netlify/functions/gummies-checkout  200
 /gummies        /gummies/index.html            200
 /gummies/*      /gummies/index.html            200
 /*              /index.html                    200
