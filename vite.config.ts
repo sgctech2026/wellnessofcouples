@@ -6,7 +6,24 @@ const isLovableSandbox = process.env.LOVABLE_SANDBOX === "1" || !!process.env.DE
 
 const isStaticHost = (isVercel || isNetlify) && !isLovableSandbox;
 
+// The gummies site (public/gummies) is its own small app: in the local preview, send its pages
+// (/gummies, /gummies/shop, ...) to its index.html. Live, vercel.json and _redirects do the same.
+const gummiesSite = {
+  name: "gummies-site",
+  apply: "serve" as const,
+  configureServer(server: { middlewares: { use: (fn: (req: { url?: string }, res: unknown, next: () => void) => void) => void } }) {
+    server.middlewares.use((req, _res, next) => {
+      const path = (req.url || "").split("?")[0];
+      if (/^\/gummies(\/|$)/.test(path) && !path.startsWith("/gummies/assets/") && !/\.[a-z0-9]+$/i.test(path)) {
+        req.url = "/gummies/index.html";
+      }
+      next();
+    });
+  },
+};
+
 export default defineConfig({
+  plugins: [gummiesSite],
   // Disable Nitro for static SPA hosts so it doesn't collide with the
   // TanStack Start SPA shell prerender (which expects dist/server/server.js).
   ...(isStaticHost ? { nitro: false } : {}),

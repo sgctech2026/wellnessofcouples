@@ -1,6 +1,8 @@
 {
   "outputDirectory": "dist/client",
   "rewrites": [
+    { "source": "/gummies", "destination": "/gummies/index.html" },
+    { "source": "/gummies/((?!assets/).*)", "destination": "/gummies/index.html" },
     { "source": "/(.*)", "destination": "/_shell.html" }
   ]
 }
